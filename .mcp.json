@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "inkspect": {
+      "url": "https://app.inkspect.si/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationServerBase": "https://app.inkspect.si",
+            "authorizationUrl": "https://app.inkspect.si/oauth/authorize",
+            "tokenUrl": "https://app.inkspect.si/oauth/token",
+            "client": {
+              "mode": "provided",
+              "clientId": "inkspect-openai",
+              "tokenEndpointAuthMethod": "none"
+            },
+            "resource": "https://app.inkspect.si/mcp",
+            "baseScopes": [
+              "reviews.read"
+            ],
+            "defaultScopes": [],
+            "oidcEnabled": false
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "name": "inkspect",
+  "version": "0.1.0",
+  "description": "Read saved Inkspect code reviews and investigate findings in a connected workspace.",
+  "author": {
+    "name": "Inkspect",
+    "url": "https://inkspect.ai",
+    "email": "support@inkspect.ai"
+  },
+  "homepage": "https://inkspect.ai",
+  "keywords": [
+    "code review",
+    "pull requests",
+    "findings"
+  ],
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "commerce": false,
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Discover repositories",
+              "prompt": "List my connected Inkspect repositories.",
+              "tools_triggered": "list_repositories",
+              "expected_behavior": "Show accessible repository names for the authorized workspace and indicate whether there are more."
+            },
+            {
+              "description": "Browse local review history",
+              "prompt": "Show my five most recent local Inkspect reviews.",
+              "tools_triggered": "list_reviews",
+              "expected_behavior": "List up to five saved local reviews with IDs, timestamps and statuses."
+            },
+            {
+              "description": "Check the last review without restarting it",
+              "prompt": "Find my latest local Inkspect review and check its current status by ID.",
+              "tools_triggered": "list_reviews, get_review_status",
+              "expected_behavior": "Return the stored status of the newest local review without creating a job."
+            },
+            {
+              "description": "Read the decision and verification gaps",
+              "prompt": "Summarize the latest completed local Inkspect review and its verification gaps.",
+              "tools_triggered": "list_reviews, get_review",
+              "expected_behavior": "Identify the review and summarize its decision, reported finding count and coverage limitations."
+            },
+            {
+              "description": "Locate reported issues",
+              "prompt": "List findings from the most recent completed local Inkspect review with severity and file locations.",
+              "tools_triggered": "list_reviews, list_findings",
+              "expected_behavior": "Show saved findings with paths and available line numbers without claiming current source verification."
+            }
+          ],
+          "negative": [
+            {
+              "description": "No workspace access for a general programming question",
+              "prompt": "Explain what a pull request is."
+            },
+            {
+              "description": "No paid submissions",
+              "prompt": "Start a new paid Inkspect review of my current working tree."
+            },
+            {
+              "description": "No code changes through the integration",
+              "prompt": "Use the Inkspect plugin to push a commit to my GitHub repository."
+            }
+          ]
+        }
+      }
+    }
+  },
+  "interface": {
+    "displayName": "Inkspect",
+    "shortDescription": "Explore code review findings",
+    "longDescription": "Connect an Inkspect workspace to check review status, read saved reports and locate findings by file and line. Compare reported issues across pull requests or revisit a local review you previously submitted to Inkspect Cloud. Connection requires a workspace owner or admin. Read access only. The plugin cannot start reviews or inspect your local working tree.",
+    "developerName": "Inkspect",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read"
+    ],
+    "websiteURL": "https://inkspect.ai",
+    "supportURL": "https://inkspect.ai/support",
+    "privacyPolicyURL": "https://inkspect.ai/privacy",
+    "termsOfServiceURL": "https://inkspect.ai/terms",
+    "brandColor": "#000000",
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png",
+    "defaultPrompt": [
+      "Summarize my latest completed local review in Inkspect.",
+      "Which repositories have saved review access in Inkspect?",
+      "What should I fix first from my latest completed Inkspect review?"
+    ]
+  },
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}
