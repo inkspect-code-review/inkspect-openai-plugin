@@ -47,6 +47,8 @@ class PackageTest(TestCase):
         self.assertEqual(list(self.dist.iterdir()), [self.output])
         with ZipFile(self.output) as archive:
             self.assertEqual(archive.namelist(), list(package.FILES))
+            self.assertEqual(json.loads(archive.read(".codex-plugin/plugin.json"))["license"], "MIT")
+            self.assertIn(b"Permission is hereby granted", archive.read("LICENSE"))
             for name in package.FILES:
                 self.assertEqual(archive.read(name), (self.root / name).read_bytes())
 

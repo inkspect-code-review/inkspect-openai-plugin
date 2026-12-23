@@ -13,7 +13,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parents[1]
 DIRECTORY_FLAGS = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
 MAX_ZIP_NAME = 255
-FILES = (".codex-plugin/plugin.json", ".mcp.json", "README.md", "assets/icon.png", "skills/inkspect-reviews/SKILL.md")
+FILES = (".codex-plugin/plugin.json", ".mcp.json", "README.md", "LICENSE", "assets/icon.png", "skills/inkspect-reviews/SKILL.md")
 
 
 def check(condition, message):
@@ -111,6 +111,8 @@ def publish(root, filename, contents):
 
 def validate(contents):
     manifest = json.loads(contents[".codex-plugin/plugin.json"])
+    check(manifest.get("license") == "MIT" and contents["LICENSE"].startswith(b"MIT License"),
+          "Expected MIT license metadata and notice")
     ext = manifest["extensions"]["com.openai"]
     version = manifest["version"]
     check(isinstance(version, str) and len(version) <= MAX_ZIP_NAME - len("inkspect-.zip"),

@@ -17,3 +17,7 @@ The connection is limited to one workspace. Reconnect to select a different one.
 This is a pre-release package. On macOS or Linux, run `python3 -B -m unittest discover -s tests` to test the packager and `python3 scripts/package.py` to create a verified ZIP in `dist/`. The packager requires a real output directory and rejects symlinks. A live deployment, portal domain verification, a synthetic reviewer workspace and a demo recording are required before submission.
 
 Build in a trusted checkout on a local filesystem. The build account must own the checkout root, each packaged source file, its parent directories inside the checkout and `dist/`. These paths must not allow group or other writes. On macOS the packager also rejects extended ACLs on them. New output directories use mode `0700`. Keep the checkout's parent and processes running under the build account trusted throughout packaging.
+
+## License
+
+The plugin, documentation and included icon are available under the [MIT License](LICENSE).

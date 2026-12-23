@@ -8,6 +8,8 @@
     "email": "support@inkspect.ai"
   },
   "homepage": "https://inkspect.ai",
+  "repository": "https://github.com/inkspect-code-review/inkspect-openai-plugin",
+  "license": "MIT",
   "keywords": [
     "code review",
     "pull requests",
